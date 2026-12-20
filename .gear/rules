@@ -1,0 +1,5 @@
+# Правила gear для atbm-wifi (AltLinux): всё дерево ветки afalina
+# (upstream github.com/gtxaspec/atbm-wifi + наши правки сборки) упаковывается
+# в atbm-wifi-<версия>.tar.
+spec: .gear/atbm-wifi.spec
+tar: . name=@name@-@version@
