@@ -2118,7 +2118,7 @@ int ieee80211_set_channel(struct wiphy *wiphy,
 }
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 8, 0))
 static int ieee80211_set_monitor_channel(struct wiphy *wiphy,
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 13, 0))
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 13, 0)) || defined(ATBM_MONITOR_CHAN_NETDEV)
 					 struct net_device *dev,
 #endif
 					 struct cfg80211_chan_def *chandef)

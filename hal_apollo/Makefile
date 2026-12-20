@@ -40,6 +40,13 @@ NOSTDINC_FLAGS := -I$(k-dir)/../include/ \
         -DCOMPAT_STATIC
 
 #####
+# AltLinux: set_monitor_channel() of cfg80211 got a net_device argument in
+# 6.13 and ALT backported it to its 6.12, so detect it by the header and
+# not by the kernel version
+ifneq ($(shell grep -A1 'set_monitor_channel)(struct wiphy' $(srctree)/include/net/cfg80211.h 2>/dev/null | grep -c net_device),0)
+ccflags-y += -DATBM_MONITOR_CHAN_NETDEV
+endif
+
 KBUILD_CFLAGS += -Wno-error \
 	-Wno-error=vla \
 	-Wno-error=unused-function

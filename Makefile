@@ -13,7 +13,7 @@ PWD:=$(shell pwd)
 WIFI_INSTALL_DIR := $(PWD)/driver_install
 
 export WIFI_PROJ_DIR=$(PWD)
-export
+# AltLinux: bare export removed (exported all kbuild variables, every shell call evaluated them: endless build)
 -include $(src)/Makefile.build.kernel
 
 export DRIVER_PATH ?= $(PWD)

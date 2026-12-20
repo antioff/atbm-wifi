@@ -7187,7 +7187,7 @@ static int atbm_ioctl_get_sta_info(struct net_device *dev, struct iw_request_inf
     if(p_info != NULL)
         atbm_kfree(p_info);
 
-
+	return 0;
 }
 
 static int atbm_ioctl_get_ap_info(struct net_device *dev, struct iw_request_info *info, union iwreq_data *wrqu, char *extra)
