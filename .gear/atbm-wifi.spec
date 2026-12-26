@@ -40,10 +40,10 @@
 # В комментариях spec не пишем знак процента: rpm раскрывает макросы и в них.
 
 # ядро 6.12 (ядро образа AltLinux на p11)
-%define k612_ver 6.12.120
+%define k612_ver 6.12.121
 %define k612_rel alt1
 # ядро 6.18
-%define k618_ver 6.18.66
+%define k618_ver 6.18.67
 %define k618_rel alt1
 
 %define kdir612 /lib/modules/%k612_ver-6.12-%k612_rel
@@ -53,7 +53,7 @@
 
 Name: atbm-wifi
 Version: 3174
-Release: alt1.git20261214
+Release: alt2.git20261214
 Summary: AltoBeam ATBM6032 USB Wi-Fi driver
 License: GPL-2.0
 Group: System/Kernel and hardware
@@ -116,6 +116,9 @@ install -pDm0644 ../build-6.18/hal_apollo/atbm6032.ko %buildroot%kdir618/misc/at
 %kdir618/misc/atbm6032.ko
 
 %changelog
+* Sun Dec 27 2026 antioff <nobody@altlinux.org> 3174-alt2.git20261214
+- Rebuild: kernel 6.12 6.12.121-alt1; kernel 6.18 6.18.67-alt1;
+
 * Sun Dec 20 2026 antioff <nobody@altlinux.org> 3174-alt1.git20261214
 - Initial build for p11 (AltLinux) from upstream bc3b635 (2026-12-14):
   ready modules for kernels 6.12 (6.12.120-alt1) and 6.18 (6.18.66-alt1),
